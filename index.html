@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vellum — private AI desk</title>
+    <meta
+      name="description"
+      content="Vellum is a private AI desk for documents. Summarize, search, and ask questions in the browser. Your files stay on your machine."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./web/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <span class="seal">V</span>
+          <div>
+            <h1>Vellum</h1>
+            <p>private AI desk</p>
+          </div>
+        </div>
+        <button id="new-doc" class="primary">New document</button>
+        <label class="upload">
+          Open file
+          <input id="file" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf" />
+        </label>
+        <div class="rail-head">Library</div>
+        <ul id="library" class="library"></ul>
+        <p id="model-status" class="status">Lexical search is ready. Semantic model loads on demand.</p>
+      </aside>
+
+      <main class="desk">
+        <header class="desk-head">
+          <input id="title" class="title" placeholder="Document title" />
+          <div class="tabs">
+            <button data-tab="read" class="tab active">Read</button>
+            <button data-tab="brief" class="tab">Brief</button>
+            <button data-tab="search" class="tab">Search</button>
+            <button data-tab="ask" class="tab">Ask</button>
+            <button data-tab="actions" class="tab">Actions</button>
+          </div>
+        </header>
+
+        <section id="tab-read" class="panel">
+          <textarea id="editor" placeholder="Paste notes, a paper, meeting minutes, or a draft."></textarea>
+        </section>
+
+        <section id="tab-brief" class="panel hidden">
+          <div id="stats" class="stats"></div>
+          <h2>Summary</h2>
+          <ol id="summary" class="cards"></ol>
+          <h2>Keywords</h2>
+          <div id="keywords" class="chips"></div>
+        </section>
+
+        <section id="tab-search" class="panel hidden">
+          <form id="search-form" class="ask-row">
+            <input id="search-q" placeholder="Search by meaning, not just keywords" />
+            <button class="primary" type="submit">Search</button>
+          </form>
+          <div id="search-results" class="results"></div>
+        </section>
+
+        <section id="tab-ask" class="panel hidden">
+          <form id="ask-form" class="ask-row">
+            <input id="ask-q" placeholder="Ask a question about this document" />
+            <button class="primary" type="submit">Ask</button>
+          </form>
+          <article id="answer" class="answer"></article>
+          <div id="citations" class="results"></div>
+        </section>
+
+        <section id="tab-actions" class="panel hidden">
+          <div id="actions" class="results"></div>
+        </section>
+      </main>
+
+      <aside class="inspector">
+        <h2>Desk</h2>
+        <p>Documents stay in this browser. The embedding model runs locally after the first download.</p>
+        <button id="load-model">Load semantic model</button>
+        <button id="save-doc">Save</button>
+        <button id="delete-doc" class="danger">Delete</button>
+        <details>
+          <summary>Optional model endpoint</summary>
+          <label>Endpoint <input id="endpoint" placeholder="https://api.openai.com/v1" /></label>
+          <label>API key <input id="apikey" type="password" placeholder="stored only in this browser" /></label>
+          <label>Model <input id="model" placeholder="gpt-4o-mini" /></label>
+          <button id="save-settings">Save settings</button>
+        </details>
+      </aside>
+    </div>
+    <script type="module" src="./web/main.ts"></script>
+  </body>
+</html>
